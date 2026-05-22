@@ -1,0 +1,39 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Environment files
+.env
+.env.local
+
+# Local runtime data
+data/
+tmp/
+docker-data/
+
+# Hadoop/Spark local artifacts
+metastore_db/
+derby.log
+spark-warehouse/
+
+# Build reports
+build/
+out/

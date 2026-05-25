@@ -10,6 +10,12 @@ camel:
     name: ingestion-service
     main-run-controller: true
 
+pipeline:
+  products:
+    input-uri: "file:../data-samples/input/products?delete=true&include=.*\\.json"
+    raw-output-uri: "file:../data/raw/products/date=${header.processingDate}"
+    error-output-uri: "file:../data/error/products/date=${header.processingDate}"
+
 logging:
   level:
     root: INFO

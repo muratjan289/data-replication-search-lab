@@ -1,4 +1,4 @@
-package com.murat.datapipeline.ingestionservice;
+package com.murat.datapipeline.ingestion;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

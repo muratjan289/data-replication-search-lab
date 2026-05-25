@@ -1,0 +1,17 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ingestion-service
+
+camel:
+  springboot:
+    name: ingestion-service
+    main-run-controller: true
+
+logging:
+  level:
+    root: INFO
+    org.apache.camel: INFO
+    com.murat.datapipeline: DEBUG

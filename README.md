@@ -22,3 +22,31 @@ The goal of this project is to practice how backend services integrate with the 
 ## Current Phase
 
 Project initialization and ingestion-service setup.
+
+## Current Ingestion Flow
+
+The current implementation contains a Spring Boot ingestion service using Apache Camel.
+
+The ingestion route:
+
+1. Reads incoming product JSON files from a configured input folder.
+2. Converts the file body to a string.
+3. Validates the JSON structure and required product fields.
+4. Stores valid files in a date-partitioned raw storage folder.
+5. Moves invalid files to a date-partitioned error folder.
+
+Current local flow:
+
+```text
+data-samples/input/products
+        |
+        v
+Spring Boot + Apache Camel
+        |
+        v
+Business validation
+        |
+        +--> data/raw/products/date=YYYY-MM-DD
+        |
+        +--> data/error/products/date=YYYY-MM-DD
+``` 

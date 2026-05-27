@@ -17,12 +17,9 @@ public class ProductFileIngestionRoute extends RouteBuilder {
     public ProductFileIngestionRoute(
             ProductFileValidator productFileValidator,
             ProductIngestionProperties properties
-
     ) {
-
         this.productFileValidator = productFileValidator;
         this.properties = properties;
-
     }
 
     @Override
@@ -37,11 +34,11 @@ public class ProductFileIngestionRoute extends RouteBuilder {
                 .choice()
                 .when(this::isValidProductFile)
                 .log("Product file passed business validation: ${header.CamelFileName}")
-                .toD("file:../data/raw/products/date=${header.processingDate}")
-                .log("Product file stored in raw storage for date=${header.processingDate}: ${header.CamelFileName}")
+                .bean("hdfsStorageService", "storeProductFile")
+                .log("Product file stored in HDFS raw storage for date=${header.processingDate}: ${header.CamelFileName}")
                 .otherwise()
                 .log("Product file failed business validation: ${header.CamelFileName}")
-                .toD("file:../data/error/products/date=${header.processingDate}")
+                .toD(properties.getErrorOutputUri())
                 .log("Invalid product file moved to error storage for date=${header.processingDate}: ${header.CamelFileName}")
                 .end();
     }

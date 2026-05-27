@@ -10,10 +10,16 @@ camel:
     name: ingestion-service
     main-run-controller: true
 
+
+
+hdfs:
+  webhdfs-url: "http://localhost:9870/webhdfs/v1"
+  user: "root"
+
 pipeline:
   products:
     input-uri: "file:../data-samples/input/products?delete=true&include=.*\\.json"
-    raw-output-uri: "file:../data/raw/products/date=${header.processingDate}"
+    raw-output-path: "/data/raw/products"
     error-output-uri: "file:../data/error/products/date=${header.processingDate}"
 
 logging:
